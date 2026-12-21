@@ -2,7 +2,7 @@
 
 **Jonathan Myers** · [Read the paper (PDF)](paper/main.pdf) · [Build the paper and figures](paper/README.md)
 
-How many different shapes can a collection of five tones form in three-dimensional harmonic space? If a single tone is added to a collection, which of the other tones gain or lose a root? This repository contains the paper and the Python package *harmonic_space* for exploring questions like these in just intonation.
+How many different shapes can a collection of five tones form in three-dimensional harmonic space? How can a succession of collections move in a straight line while changing shape at every step? This repository contains the paper and the Python package *harmonic_space* for exploring questions like these in just intonation.
 
 ## Try the examples
 
@@ -10,25 +10,7 @@ From the repository root, with Python 3.10 or later in a virtual environment, ru
 
 ```sh
 python -m pip install .
-python examples/reinterpretation.py
 ```
-
-With [uv](https://docs.astral.sh/uv/), use `uv run python examples/reinterpretation.py`. The example prints the seven processions in Figure 20. Each begins with the same collection.
-
-```python
-from harmonic_space import Collection, Transition
-
-tones = ["1/1", "5/4", "21/16", "3/2", "5/3", "15/8"]
-source = Collection.from_ratios(tones)
-target = Collection.from_ratios(tones + ["4/3"])
-step = Transition(source, target)
-
-print(step.motion)                         # static
-print(step.shared_tone_proportion)         # 0.8571428571428571 (6/7)
-print(step.entire_reinterpretation_proportion)  # 1.0 (6/6)
-```
-
-Adding 4/3 leaves the virtual root unchanged. All six shared tones lose their former roots. The shared-tone proportion counts six shared tones among seven distinct tones. The two reinterpretation proportions use the six shared tones as their denominator. They return `None` when no tones are shared.
 
 To reproduce the catalogue in Appendix A.3, enumerate connected five-tone collections with a single root and keep one representative of each shape.
 
@@ -70,13 +52,35 @@ A per-axis octave shift changes register. For example, `octaves=[-1, -2]` on the
 | §§2.11–2.12 · Axis permutations, paths and shells | `axis_permutations`, `c.permutation_shell()`, `c.per_root_shells()`, `paths_to_point`, `multipath`, `c.multipath_shell` |
 | §§3.1–3.3 · Direction, displacement, shared tones and connection | `step.motion`, `step.displacement`, `step.shared_tones`, `step.shared_tone_proportion`, `step.step_distance` |
 | §3.4 · Center of gravity | `c.center_of_gravity`, `step.center_of_gravity_change` |
-| §3.5 · Reinterpretation | `c.roots_by_tone`, `step.reinterpreted_tones`, `step.entirely_reinterpreted_tones`, `step.reinterpretation_proportion`, `step.entire_reinterpretation_proportion` |
 | A.1–A.2 · Decomposition and shell proportion | `decomposition`, `unique_decomposition`, `c.shell_proportion(root)`, `c.multipath_shell_proportion` |
 | A.3 · Catalogue | `catalogue.enumerate_collections`, `catalogue.enumerate_branches`, `catalogue.count_branches` |
 
 For a succession of collections, use `Procession([a, b, c]).transitions()`. Keep the prime basis, axis order and origin frequency the same throughout. Ordinal position is for comparing shapes. The measures in §3 use absolute positions and exclude ghost tones.
 
 Earlier code may use `Progression`, `motion_vector`, `overlap`, `ordinal_form`, `sub_branches` or `enumerate_chords`. Those names remain available. The older `get_stability` assumes the chosen root is at zero and rounds to two decimal places. Use `shell_proportion` for the unrounded value about a specified root.
+
+## An experiment with shared tones
+
+This example goes beyond the paper. It uses the term `reinterpretation` for a change in the roots of a shared tone. Whether the tone sounds different in its new context is an open question.
+
+With [uv](https://docs.astral.sh/uv/), use `uv run python examples/reinterpretation.py`. The [diagram](examples/reinterpretation.pdf) shows all seven processions. Each begins with the same collection.
+
+```python
+from harmonic_space import Collection, Transition
+
+tones = ["1/1", "5/4", "21/16", "3/2", "5/3", "15/8"]
+source = Collection.from_ratios(tones)
+target = Collection.from_ratios(tones + ["4/3"])
+step = Transition(source, target)
+
+print(step.motion)                         # static
+print(step.shared_tone_proportion)         # 0.8571428571428571 (6/7)
+print(step.entire_reinterpretation_proportion)  # 1.0 (6/6)
+```
+
+Adding 4/3 leaves the virtual root unchanged. All six shared tones lose their former roots. The shared-tone proportion counts six shared tones among seven distinct tones. The two reinterpretation proportions use the six shared tones as their denominator. They return `None` when no tones are shared.
+
+To redraw the diagram, run `python paper/figures.py fig23`.
 
 ## Development
 

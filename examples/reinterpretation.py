@@ -1,4 +1,4 @@
-"""The seven independent additions and omissions in §3.5."""
+"""An experiment with changes to the roots of shared tones."""
 
 from harmonic_space import Collection, Transition
 

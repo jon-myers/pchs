@@ -2,8 +2,8 @@
 
 Run from the repository root with Python and harmonic_space installed.
 Use python paper/figures.py --list for the printed figure numbers.
-For example, python paper/figures.py 19 20 draws the two final examples
-in §3. With no arguments, draw all figures cited in the paper.
+For example, python paper/figures.py 19 draws the center of gravity example
+in §3.4. With no arguments, draw all figures cited in the paper.
 
 Figures 2 and 4 use Abjad and LilyPond to engrave notation. For the text
 labels, Matplotlib uses LaTeX when available, with Computer Modern as a
@@ -2071,9 +2071,9 @@ def _root_comparisons():
     return source, changes
 
 
-def fig23_reinterpretation(out_dir: Path = OUT_DIR) -> Path:
+def fig23_reinterpretation(out_dir: Path = OUT_DIR.parent.parent / "examples") -> Path:
     """Proportions of shared tones reinterpreted and entirely reinterpreted."""
-    out = out_dir / "fig23-reinterpretation.pdf"
+    out = out_dir / "reinterpretation.pdf"
     source, changes = _root_comparisons()
     before = source.roots_by_tone
     w, h = 936, 274
@@ -2174,7 +2174,7 @@ FIGURES: dict[str, tuple[object, str]] = {
     "fig20": (fig20_shared_tones, "section 3.2: shared tones between two collections"),
     "fig21": (fig21_connection, "section 3.3: the step distance between two collections"),
     "fig22": (fig22_centers_of_gravity, "procession: centers of gravity of seven-tone collections"),
-    "fig23": (fig23_reinterpretation, "changes of roots after one tone is added or omitted"),
+    "fig23": (fig23_reinterpretation, "optional experiment with the roots of shared tones"),
     "ghost": (fig_ghost_tones, "gaps and ghost tones: two collections and their minimal completions"),
 }
 
@@ -2184,7 +2184,7 @@ FIGURES: dict[str, tuple[object, str]] = {
 PAPER_ORDER = (
     "fig01", "fig02", "fig03", "fig04", "fig05", "fig06", "ghost",
     "fig07", "fig08", "fig09", "fig10", "fig11", "fig12", "fig13", "fig14",
-    "fig19", "fig20", "fig21", "fig22", "fig23", "fig15", "fig17",
+    "fig19", "fig20", "fig21", "fig22", "fig15", "fig17",
 )
 
 

@@ -76,7 +76,7 @@ def step_distance(source: Collection, target: Collection) -> int:
 
 def reinterpreted_tones(source: Collection, target: Collection, *,
                         entirely: bool = False) -> np.ndarray:
-    """Shared tones that gain or lose a root (§3.5).
+    """Shared tones that gain or lose a root.
 
     Set entirely=True to count only tones retaining none of their former roots.
     Root identities are compared in absolute coordinates.
@@ -93,7 +93,7 @@ def reinterpreted_tones(source: Collection, target: Collection, *,
 
 def reinterpretation_proportion(source: Collection, target: Collection, *,
                                 entirely: bool = False) -> float | None:
-    """Fraction of all shared tones reinterpreted, undefined if there are none (§3.5)."""
+    """Fraction of all shared tones reinterpreted, undefined if there are none."""
     n = len(shared_tones(source, target))
     return len(reinterpreted_tones(source, target, entirely=entirely)) / n if n else None
 

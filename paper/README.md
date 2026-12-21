@@ -18,12 +18,12 @@ From the repository root, [uv](https://docs.astral.sh/uv/) can install the Pytho
 
 ```sh
 uv run python paper/figures.py --list
-uv run python paper/figures.py 19 20
+uv run python paper/figures.py 19
 ```
 
-This writes the two figures from §§3.4 and 3.5 to `paper/figures/`. The internal filenames date from an earlier ordering. For instance, the file for Figure 20 is `fig23-reinterpretation.pdf`. The `--list` command shows both numbers. Run `make -C paper pdf` again to include any changes in the article.
+This writes Figure 19 from §3.4 to `paper/figures/`. The internal filenames date from an earlier ordering. For instance, the file for Figure 19 is `fig22-centers-of-gravity.pdf`. The `--list` command shows both numbers. Run `make -C paper pdf` again to include any changes in the article.
 
-## Rebuild all 22 figures
+## Rebuild all 21 figures
 
 Figures 2 and 4 use Abjad and a separate [LilyPond](https://lilypond.org/) installation for the music notation. Use Python 3.12 or later for these two figures. Make sure `lilypond` is on your path. Install `latex`, `dvipng`, `pdfcrop` and Ghostscript to reproduce the type and margins used in the paper.
 
@@ -43,7 +43,7 @@ The generator writes static PDFs. It uses temporary files for the engraved stave
 | 6–11 | Ordinal position, ghost tones, roots, breakpoints and tree diagrams |
 | 12–15 | Axis permutations, paths, multipaths and shells |
 | 16–18 | Direction, displacement, shared tones and step distance |
-| 19–20 | Center of gravity and reinterpretation of shared tones |
-| 21–22 | Decomposition and the catalogue of five-tone branches |
+| 19 | Center of gravity |
+| 20–21 | Decomposition and the catalogue of five-tone branches |
 
-The [Figure 20 example](../examples/reinterpretation.py) prints the counts without drawing the figure. The [tests](../tests/test_paper.py) check the numerical examples, including the 12 connected subcollections and 8 distinct shapes in Appendix A.1.
+The [tests](../tests/test_paper.py) check the numerical examples, including the 12 connected subcollections and 8 distinct shapes in Appendix A.1.
