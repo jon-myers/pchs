@@ -2092,11 +2092,6 @@ def fig23_reinterpretation(out_dir: Path = OUT_DIR) -> Path:
     def label(x, y, text, size=18):
         ax.text(x, y, text, fontsize=size, ha="center", va="center")
 
-    def proportion(tones, shared):
-        n, total = len(tones), len(shared)
-        percent = r"\%" if plt.rcParams["text.usetex"] else "%"
-        return f"{n}/{total} ({100 * n / total:.0f}{percent})"
-
     def lattice(chord, origin, scale, changed, show_labels=False):
         point = {_pt(p): p @ basis * scale + origin for p in chord.coords}
         # Only the missing part of the source needs an outline. Keep it
@@ -2152,8 +2147,8 @@ def fig23_reinterpretation(out_dir: Path = OUT_DIR) -> Path:
         assert len(changed) == i
         lattice(chord, np.array([x - 7, 175]), 32.5, changed)
         label(x, 101, f"{verb} {name}", size=17)
-        label(x, 57, proportion(changed, shared), size=16)
-        label(x, 27, proportion(entire, shared), size=16)
+        label(x, 57, f"{len(changed)}/{len(shared)}")
+        label(x, 27, f"{len(entire)}/{len(shared)}")
 
     out_dir.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, transparent=True)
