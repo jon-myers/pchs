@@ -203,6 +203,10 @@ The \textbf{multipath shell} of a branch is the union of all of the multipaths b
 
 \hsfigure{fig14-multipath-shell.pdf}{\linewidth}{fig:multipath-shell}{Three branches (in black, with root in red) that share a common multipath shell (in green).}
 
+\begingroup
+\setlength{\intextsep}{1.5\baselineskip}
+\setlength{\abovedisplayskip}{\baselineskip}
+\setlength{\belowdisplayskip}{\baselineskip}
 \hsec{3 Procession: Motion Between Collections}
 
 \hsubsec{3.1 Direction and Displacement}
@@ -218,6 +222,7 @@ D \;=\; V_{t} - V_{s}
 The signs of its components classify the motion (Figure~\ref{fig:procession-direction}):
 
 \begin{itemize}
+\setlength{\itemsep}{\baselineskip}
 \item \textbf{static}---the displacement is zero; the two share a virtual root;
 \item \textbf{contained}---its nonzero components are all positive; the source's virtual root contains the target's;
 \item \textbf{containing}---its nonzero components are all negative; the target's virtual root contains the source's;
@@ -226,6 +231,7 @@ The signs of its components classify the motion (Figure~\ref{fig:procession-dire
 
 \hsfigure{fig19-procession-direction.pdf}{\linewidth}{fig:procession-direction}{Four processions, each from a source collection (black) to a target collection (orange), with roots in red. The arrow runs from the source's virtual root to the target's, and the displacement is given below. In the fourth, the target has two roots, and its virtual root is unsounded (hollow).}
 
+\filbreak
 These classifications extend the notion of containment (\S1.6) from a particular interval to whole collections. The classification is structural, not perceptual: it makes no claim about consonance or dissonance. Because every virtual root sits at the origin in ordinal position, this analysis is carried out in absolute coordinates.
 
 \hsubsec{3.2 Shared Tones}
@@ -234,6 +240,7 @@ The \textbf{shared tones} of two collections are the tones that sound in both. A
 
 \hsfigure{fig20-shared-tones.pdf}{\linewidth}{fig:shared-tones}{A source collection and a target collection shown separately, with roots in red and extremities in green, and together (source black, target orange). The shared tone, circled, is the root of the source and an extremity of the target. The shared-tone proportion is $1/7$.}
 
+\filbreak
 \hsubsec{3.3 Connection}
 
 The \textbf{step distance} between two collections is the smallest number of lattice steps from a tone of one to a tone of the other. Two collections that share a tone have a step distance of zero, and two that contain adjacent tones have a step distance of one. Figure~\ref{fig:connection} shows pairs of collections with step distances of one, two, and three.
@@ -242,9 +249,14 @@ The \textbf{step distance} between two collections is the smallest number of lat
 
 \hsubsec{3.4 Center of Gravity}
 
-The \textbf{center of gravity} of a collection is the average position of its tones in harmonic space. The motion of this point provides one way of describing, or specifying in advance, the direction in which a collection proceeds through harmonic space, even if its configuration changes at each step. Figure~\ref{fig:centers-of-gravity} shows two processions of eight seven-toned collections. Within each procession no two collections have the same shape, and successive collections share two tones. In the upper example, the center of gravity moves by $[-12/7,-6/7,-4/7]$ at each step, tracing a straight line through harmonic space. In the lower example, the direction of motion varies from one step to the next.
+The \textbf{center of gravity} of a collection is the average position of its tones in harmonic space. The motion of this point provides one way of describing, or specifying in advance, the direction in which a collection proceeds through harmonic space, even if its configuration changes at each step. Figure~\ref{fig:centers-of-gravity} shows two processions of eight seven-toned collections. Within each procession no two collections have the same shape, and successive collections share two tones. In the upper example, the center of gravity moves by
+\[
+\left[-\frac{12}{7},\,-\frac{6}{7},\,-\frac{4}{7}\right]
+\]
+at each step, tracing a straight line through harmonic space. In the lower example, the direction of motion varies from one step to the next.
 
 \clearpage
+\endgroup
 \hsfigure{fig22-centers-of-gravity.pdf}{0.91\linewidth}{fig:centers-of-gravity}{Two processions, read from right to left. The eight collections in each procession are shown separately below it. Split dots indicate the two tones shared by successive collections. Arrows connect the centers of gravity (diamonds). An open diamond surrounds a tone that coincides with the center of gravity.}
 
 \hsec{Conclusion}
