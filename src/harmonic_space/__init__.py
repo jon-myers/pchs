@@ -1,0 +1,172 @@
+"""Python companion to Jon Myers, *Pitch Collections in Harmonic Space*.
+
+>>> from harmonic_space import Collection, Transition
+>>> a = Collection.from_ratios(["1/1", "3/2", "5/4"])
+>>> a.ratios(oct_generalized=True)
+['1:1', '3:2', '5:4']
+>>> a.roots
+array([ True, False, False])
+>>> b = Collection.from_ratios(["3/2", "9/8"])
+>>> Transition(a, b).motion
+'contained'
+
+Use Collection for single collections, Transition to compare two collections,
+and Procession for a sequence. The core module implements the array functions,
+catalogue enumerates shapes and plot draws them.
+"""
+
+from importlib.metadata import PackageNotFoundError
+from importlib.metadata import version as _version
+
+from . import catalogue, core, plot, procession
+from .collection import Collection
+from .core import (
+    PRIMES,
+    Breakpoint,
+    NpEncoder,
+    ambiguity,
+    analyze,
+    are_extremities,
+    are_extremity_breakpoints,
+    are_root_breakpoints,
+    are_roots,
+    asymmetry,
+    axis_permutations,
+    cartesian_product,
+    cast_traj_to_ordinal,
+    center_of_gravity,
+    cents_to_hz,
+    completion,
+    containment_index,
+    containment_relationship,
+    containment_size,
+    dc_alg,
+    dc_alg_step,
+    decomposition,
+    extremity_breakpoints,
+    fill_in_octaves,
+    flatten,
+    gap_size,
+    gen_ratios_to_hsv,
+    get_complement_shell,
+    get_connected_indexes,
+    get_crossings,
+    get_directionality,
+    get_factors,
+    get_hsv,
+    get_layer_skew,
+    get_layers,
+    get_loops,
+    get_multipath_shell,
+    get_ratios,
+    get_routes,
+    get_segments,
+    get_stability,
+    get_transposition_shell,
+    get_transpositions,
+    group_dc_alg,
+    group_dc_alg_step,
+    harmonic_distance,
+    harmonic_space_vector,
+    hsv_to_frac,
+    hsv_to_freq,
+    hsv_to_gen_ratios,
+    hz_to_cents,
+    indexes_of_duplicates,
+    indexes_of_duplicates_2d,
+    interpret_interval,
+    is_branch,
+    is_connected,
+    is_contained_by,
+    least_common_containee,
+    make_random_trajectory,
+    max_possible_roots,
+    mean_root_angle,
+    mean_root_distance,
+    minimal_completions,
+    multipath,
+    multipath_shell,
+    multipath_shell_proportion,
+    octave_finder,
+    ordinal_form,
+    ordinal_perm,
+    ordinal_position,
+    paths_to_point,
+    per_root_shells,
+    permutation_shell,
+    possible_paths,
+    reorder_points,
+    root_breakpoints,
+    root_salience,
+    shell_proportion,
+    sub_branches,
+    tex_matrix_writer,
+    traj_decomposition,
+    traj_to_absolute,
+    traj_to_point_tuples,
+    traj_to_points,
+    ult_vector,
+    unique_decomposition,
+    unique_permutations,
+    unique_sub_branches,
+    unq_traj_decomp,
+    virtual_root,
+)
+from .plot import (
+    Arrow3D,
+    add_slice_to_ax,
+    create_tree_edges,
+    draw_arc,
+    get_colors,
+    make_2d_plot,
+    make_4d_plot,
+    make_plot,
+    make_shell_plot,
+    plot_basic_hsl,
+    plot_simple_trajectory,
+    plot_ternary,
+    plot_tree,
+)
+from .procession import Procession, Progression, Transition
+
+try:
+    __version__ = _version("pitch-collections-in-harmonic-space")
+except PackageNotFoundError:  # not installed (e.g. running from a source tree)
+    __version__ = "0.0.0+unknown"
+
+__all__ = [
+    "core", "plot", "catalogue", "procession", "Collection",
+    "axis_permutations", "center_of_gravity", "containment_index", "decomposition",
+    "harmonic_space_vector", "is_branch", "multipath", "multipath_shell",
+    "multipath_shell_proportion", "ordinal_position", "permutation_shell", "shell_proportion",
+    "unique_decomposition",
+    "Procession", "Progression", "Transition", "PRIMES", "__version__",
+    "cents_to_hz", "hz_to_cents",
+    "get_hsv", "get_factors", "get_ratios", "get_segments", "analyze",
+    "hsv_to_freq", "hsv_to_gen_ratios", "hsv_to_frac", "gen_ratios_to_hsv",
+    "harmonic_distance", "octave_finder", "fill_in_octaves",
+    "cartesian_product", "is_connected", "is_contained_by",
+    "containment_relationship", "containment_size", "get_connected_indexes",
+    "paths_to_point", "possible_paths", "least_common_containee",
+    "completion", "minimal_completions", "ambiguity", "gap_size",
+    "get_layers", "get_layer_skew", "max_possible_roots",
+    "sub_branches", "unique_sub_branches", "get_transposition_shell",
+    "per_root_shells", "get_multipath_shell", "get_transpositions",
+    "get_complement_shell", "interpret_interval",
+    "ordinal_form", "ordinal_perm", "reorder_points",
+    "unique_permutations",
+    "are_roots", "are_extremities", "are_root_breakpoints",
+    "are_extremity_breakpoints", "root_breakpoints", "extremity_breakpoints",
+    "Breakpoint", "virtual_root", "get_stability", "asymmetry",
+    "get_loops", "get_routes",
+    "mean_root_distance", "mean_root_angle", "root_salience",
+    "ult_vector", "traj_to_points", "traj_to_point_tuples", "traj_to_absolute",
+    "cast_traj_to_ordinal", "get_directionality", "get_crossings",
+    "traj_decomposition", "unq_traj_decomp", "make_random_trajectory",
+    "dc_alg", "dc_alg_step", "group_dc_alg", "group_dc_alg_step",
+    "flatten", "indexes_of_duplicates", "indexes_of_duplicates_2d",
+    "NpEncoder", "tex_matrix_writer",
+    "Arrow3D", "make_plot", "make_2d_plot", "make_shell_plot", "make_4d_plot",
+    "plot_tree", "plot_basic_hsl", "plot_simple_trajectory", "plot_ternary",
+    "get_colors", "draw_arc", "create_tree_edges", "add_slice_to_ax",
+]

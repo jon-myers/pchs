@@ -1,0 +1,41 @@
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[normalem]{ulem}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage[notes,backend=biber]{biblatex-chicago}
+\addbibresource{refs.bib}
+
+\graphicspath{{figures/}}
+
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\DeclareCaptionFont{hsblue}{\color{blue!55!black}}
+\captionsetup[figure]{font={small,hsblue},labelsep=period}
+
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.15}
+\renewcommand{\floatpagefraction}{0.8}
+
+\newcommand{\hsfigure}[4]{%
+  \begin{figure}[htbp]\centering
+    \includegraphics[width=#2]{#1}%
+    \caption{#4}\label{#3}%
+  \end{figure}}
+
+\newcommand{\hsec}[1]{\section*{#1}}
+\newcommand{\hsubsec}[1]{\subsection*{#1}}
+
+\newcommand{\barmatrix}[2]{\left[\begin{array}{#1}#2\end{array}\right]}
+
+\newcommand{\hl}[1]{\uline{#1}}

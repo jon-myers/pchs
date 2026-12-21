@@ -1,0 +1,285 @@
+\documentclass[12pt]{article}
+\input{preamble}
+
+\title{\textbf{Pitch Collections in Harmonic Space}}
+\author{Jonathan Myers, Massachusetts Institute of Technology}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\hsec{Abstract}
+
+This text presents a speculative model of harmonic structure for use in the composition, analysis, and apprehension of music whose pitches and intervals are organized via simple prime number relationships, sometimes referred to as \textit{just intonation}. I am particularly interested in the possibilities for harmonic organization that arise when one is free to modulate without being limited to a predefined gamut of pitches. In this model, intervallic relationships between tones are represented as vectors in a multidimensional lattice known as \textit{harmonic space}. By inspecting and cataloging unique collections of tones in this model, I develop and formally define a series of descriptors that classify these collections both in terms of their internal structures and in relation to one another. Particular attention is given to the \textit{procession} from one such collection to the next. The accompanying three-dimensional visualizations are intended to cultivate an intuitive understanding of these relationships. This work is dedicated to the memory of my teacher, Larry Polansky, with whom I worked through many of the ideas presented here.
+
+\hsec{Introduction}
+
+In the fall of 2020, long after the initial shock of the pandemic lockdown, but before the end was in sight, I spent most of my days thinking about, programming, and writing the speculative harmonic theoretical ideas presented below. Every few weeks, I met with my doctoral advisor, Larry Polansky, (safely, perhaps even with masks on at times?) outdoors in a park overlooking Monterey Bay, to catch up and discuss my latest diagrams and formulations. Larry was kind in these days to read and mark up multiple drafts in various states of organizational chaos, even though he had formally retired from his teaching job the previous year. Although he followed and had suggestions on many of the ideas I presented, the central thrust of what I was after was clearly not coming across—large underlined text written on one such draft reads ``But what is this for??!!'' Struggling to come up with a satisfactory answer, beyond just the presentation of ``a system of coordination of harmonic materials, for composition and analysis,'' I put the work aside and moved on to what ultimately would become my dissertation project. So, when the opportunity to write something in Larry's honor arose for this special edition of \textit{PNM}, I thought that now was as good a time as any to offer an answer to the question of the purpose of this work and to finally get it out into the world.
+
+While going through my late advisor's work in preparation for this task, I realized that Larry had already put into words much of what had drawn me to these questions in the first place. Across a number of texts published in 1987, he gestured toward the need for such a system of harmonic coordination.\autocite[66--67]{polansky1987paratactical} In a short piece on Lou Harrison's contributions to speculative music theory, Larry described Harrison's ``\textit{free} style'' intonation, in which a given pitch is tuned by ratio to a preceding melodic pitch, without being limited to a predefined gamut of pitches. While acknowledging the practical difficulties of such an approach---``it has always been difficult to notate, and nearly impossible to play \ldots''---Larry pointed out that this is ``precisely what computers can do well---tune fast, accurately, and in any fashion. This will be the major innovation in computer music and intonation---the ability to have complex and highly dynamic tuning systems and algorithms which explore intonational universes only dreamed of by composers like Harrison and Partch.''\autocite[92]{polansky1987harrison}  What was already the case then is more true in 2026. Now that coding agents have so simplified the task of programming, implementing composition and synthesis systems that modulate in Harrison's ``\textit{free} style'' requires only that one's spatio-harmonic intentions be expressed in clear language. What one can do with this compositional freedom, however, depends in part on a conceptual vocabulary that is still relatively underdeveloped.
+
+One of the things I find appealing about speculative music theory is that, in inventing the specifications and terminology of a conceptual terrain, a theorist makes that terrain available to others for exploration, discovery, and further invention. It is this aspect of Larry's work, and especially of his work on morphological metrics, that I have found inspiring. In his 1987 paper on the subject, he distinguished between the \textit{descriptive} and \textit{formative} capacities of music theory, the latter having to do with the extent to which a theory might ``generate a field of new, and possibly unknown, phenomena.''\autocite[204]{polansky1987metrics}
+
+In enumerating a variety of ways of measuring distances between morphologies, Larry mapped out a conceptual terrain that could inform any number of musical practices. He himself explored this terrain both compositionally, in works such as \textit{51 Melodies},\autocite{polansky1991melodies} and analytically, in his study of Ruth Crawford Seeger's \textit{Piano Study in Mixed Accents}.\autocites{crawford1984study}[343--47, 353--55]{polansky1996metrics} In the hope of being similarly \textit{formative}, I have allowed myself a certain speculative excess in what follows. Here I am giving even the more abstruse of these concepts the benefit of the doubt---who can say in advance which might prove useful, and for what ends?
+
+As for the purpose of the system as a whole, however, I think I can now offer a more satisfactory answer than I gave to Larry at the time: In this essay I develop a conceptual vocabulary for the composition and analysis of music that modulates freely in just intonation. In particular, I am interested in providing a nomenclature for the various configurations that pitches can form in multidimensional harmonic space, and for the relationships between such collections. I would like to consider these structures independently of the acoustic and perceptual particularities of any given realization of them. For in giving audible form to relationships initially conceived of in the abstract, music theorists / composers can cultivate in themselves and others a sensitivity to those relationships. In this way, what begins as a speculative structural concept can, in time, become an ingrained perceptual faculty.
+
+That, in any case, is what I find most generative about the prospect of engaging in speculative music theory and composition as a unified holistic practice, where ideas flow back and forth over a body of work. One of the pleasures of studying with Larry was getting to know the rather long and complicated histories of some of his musical ideas. Over the course of several decades, a single idea might find its way into any number of compositions, theoretical writings, and experiments with new technologies. Ideally, working out a musical idea in one piece or theoretical exploration would raise questions worth pursuing in another. In returning to the ideas we discussed some six years ago, I hope in a small way to honor the example Larry set in the persistent curiosity and doggedness of his many musical lives.
+
+\hsec{1 Theory}
+
+\hsubsec{1.1 Tone}
+
+Let \textit{S} be a set of sinusoids whose frequencies are a subset of a harmonic series with fundamental \textit{f}. If, heard together over some duration, \textit{S} unambiguously produces a stable perception of a single pitch at \textit{f}, then \textit{S} in aggregate is called a \textbf{tone} with a frequency of \textit{f}.
+
+\hsubsec{1.2 Interval Ratio}
+
+Tones can be differentiated from other tones by observing the \textbf{interval ratio} between their fundamental frequencies, reduced to coprime integers.
+
+\[
+IR(f_a, f_b) \;=\; \frac{f_a}{GCF(f_a, f_b)} : \frac{f_b}{GCF(f_a, f_b)}
+\]
+
+\noindent{\small where $f_a$ and $f_b$ are the fundamental frequencies of tones, and $GCF(a, b)$ is the greatest common factor of $a$ and $b$.}
+
+\hsubsec{1.3 Harmonic Space}
+
+Intervallic relationships between tones are often shown in a multi-dimensional model
+with discrete steps known as a \textbf{harmonic space lattice}.\footnote{The term \textit{harmonic space} is Tenney's; see \cite{tenney1983cage}. On the lattice, see also \autocite{fokker1969periodicity}; \autocite[68--69]{johnston2006maximum}; and \autocite{tenney1993aggregates}.} In a harmonic space lattice, each dimension is associated with a unique prime number, \textit{p}, such that a change in value, $\Delta_v$, along an axis corresponds to \textit{p} raised to the exponent $\Delta_v$. Figure~\ref{fig:lattice} shows twelve tones in a harmonic space lattice with prime dimensions of two, three, and five.\footnote{Theoretically, \textit{Harmonic Space} has infinite dimensions, one for every prime number, though primes higher than 19 are not used much in tuning theory. The accompanying Python package supports the primes $2$, $3$, $5$, $7$, $11$, $13$, $17$, and $19$. For the code and the paper itself, see \mbox{\url{https://github.com/jon-myers/pchs}}.}
+
+\hsfigure{fig01-lattice.pdf}{0.7\linewidth}{fig:lattice}{Twelve tones represented as black dots in a harmonic space lattice with dimensions of 2, 3, and 5.}
+
+\hsubsec{1.4 Harmonic Space Vector}
+
+In harmonic space, the position of one tone in relation to another can be represented as a vector derived from the interval ratio between them. Every positive rational number can be written uniquely as a product of prime powers with integer exponents:
+\[
+r \;=\; 2^{e_1}\,3^{e_2}\,5^{e_3}\cdots \;=\; \prod_i p_i^{\,e_i}, \qquad e_i \in \mathbb{Z}.
+\]
+The \textbf{harmonic space vector} of an interval ratio is the list of these exponents,%
+\footnote{In practice, a tuning system uses a finite set of primes, and the largest of them is called its \textit{limit}---a \textit{7-limit} tuning uses the primes $[2, 3, 5, 7]$, an \textit{11-limit} tuning $[2, 3, 5, 7, 11]$, and so on. Choosing a limit does not change the harmonic space vector of any interval, whose coordinates are fixed by its prime factorization; it only bounds which intervals the model admits and the dimensionality of the lattice. Once octave equivalency is introduced (section 1.5), the axis associated with the prime $2$ is commonly set aside as well, leaving the odd primes---$[3, 5, 7]$ in the 7-limit case.}
+\[
+\mathrm{HSV}(r) \;=\; [e_1, e_2, e_3, \ldots].
+\]
+Primes in the numerator get positive exponents, and primes in the denominator negative ones.\footnote{In the online microtonal community this vector is known as a \textit{monzo}; see the Xenharmonic Wiki, \url{https://en.xen.wiki/w/Monzo}.} For example, $15/8 = 2^{-3}\cdot 3^{1}\cdot 5^{1}$, so $\mathrm{HSV}(15/8) = [-3, 1, 1]$. Because multiplying ratios adds their exponents, stacking intervals corresponds to adding vectors: $3/2 \cdot 5/4 = 15/8$, and $[-1,1,0] + [-2,0,1] = [-3,1,1]$.
+
+Figure~\ref{fig:collections-table} shows representations of various collections of pitches in Western notation, as interval ratios, as harmonic space vectors, and as plotted in a three-dimensional harmonic space lattice.
+
+\hsfigure{fig02-collections-table.pdf}{\linewidth}{fig:collections-table}{Three collections of pitches represented in Western Notation, as a list of frequencies, as a list of interval ratios, as a combination of prime factors and harmonic space vectors, and as plotted in a harmonic space lattice.}
+
+\hsubsec{1.5 Octave Equivalency}
+
+In harmonic theory texts that make use of the ``language of ratios,''\footnote{The phrase is Partch's; see \autocite{partch1974genesis}.} it is traditional to octave-reduce all intervallic ratios such that they are situated in the octave between 1:1 and 2:1.\footnote{``By custom, all ratios are `octaved' in this manner to bring their value between 1/1 and 2/1'' \autocite[70]{johnston2006maximum}; see also p.~7.} For example, 17:4 would be reduced to 17:16, 3:7 to 12:7. This can also be applied to harmonic space lattices. Figure~\ref{fig:octave-generalized} shows this approach, which is useful in representing more complex intervallic relationships in a 3D rendering, as the dimension associated with the number two is not used. However, some key aspects of the structure of intervallic relationships are lost in this process.
+
+\hsfigure{fig03-octave-generalized.pdf}{\linewidth}{fig:octave-generalized}{A collection of tones represented in standard (left) and octave-generalized (right) harmonic space.}
+
+Another approach to adjusting registration in a harmonic space context is to assign a degree of octave shift to each dimension, such that successive steps along an axis represent consistent intervallic relationships. For example, steps in the positive direction along the ``3'' axis with a shift of one octave per step would represent the sequence 1:1, 3:2, 9:4, 27:8, etc. Figure~\ref{fig:octave-shifts} shows how different octave-shifts applied to a collection of tones in a harmonic space lattice affect their registration, presented in standard Western notation with cent deviations from equal temperament.
+
+\hsfigure{fig04-octave-shifts.pdf}{\linewidth}{fig:octave-shifts}{Standard Western notations for a single shape in harmonic space with a fixed prime dimensionality, but with six different octave shifts.}
+
+\hsubsec{1.6 Containment}
+
+Given a harmonic series \textit{A} and a harmonic series \textit{B} whose fundamental aligns with one of the partials of \textit{A}, all of \textit{B}'s partials are contained within \textit{A}. (see Figure~\ref{fig:harmonic-series}) Therefore, given \textit{tones A} and \textit{B},  \textit{A contains B} if the fundamental frequency of \textit{B} is a multiple of the fundamental frequency of \textit{A}.
+Similar to music-theoretical conceptions of \textit{polarity} and \textit{rootedness},\footnote{On polarity and rootedness, see \cite{rameau1971treatise} on the fundamental bass and \cite[Book~1]{hindemith1942craft} on the roots of chords; cf.\ ``Scalar Order as a Compositional Resource,'' in \cite[27, n.~17]{johnston2006maximum}.} \textbf{containment} is useful in accounting for harmonic relationships as it provides a clear directionality to harmonic space. Motion from \textit{A} to \textit{B} presents no new information to a listener---all of \textit{B}'s partials are already included in the harmonic series implied by \textit{A}---while motion from \textit{B} to \textit{A} provides new information in the form of the partials in harmonic series \textit{A} that are below the fundamental frequency of \textit{B}.
+
+\hsfigure{fig05-harmonic-series.pdf}{0.9\linewidth}{fig:harmonic-series}{Harmonic series with fundamentals at 10 hz. (black), 30 hz. (red), and 50 hz. (green). All of the red and green partials align with partials in the black harmonic series; a \textit{tone} with a frequency at 10 hz is thus said to \textit{contain} tones at 30 hz, 50 hz, and any other frequency aligned with one of its partials.}
+
+In keeping with octave equivalency (section 1.5), containment is extended so that octave displacement does not affect it: tone \textit{A} contains tone \textit{B} if their frequency ratio can be written as
+\[
+\frac{f(A)}{f(B)} \;=\; \frac{2^{y}}{x},
+\]
+where \textit{x} is a positive integer and \textit{y} a non-negative integer.\footnote{This understanding of containment implies that in some cases, tones may contain tones that are lower in pitch-height. For example, the higher tone in a perfect fourth interval contains the lower tone.} In the lattice, this means that \textit{B} lies at or above \textit{A} along every odd-prime axis: every odd-prime coordinate of $\mathrm{HSV}(f(B)/f(A))$ is non-negative, whatever the octave.
+
+I should note that not all intervals have a containment relationship; in many cases, tones are ambiguous to one another with regard to containment.
+
+\hsec{2 Collections}
+
+\hsubsec{2.1 Collection}
+
+A \textbf{collection} is any set of points in a harmonic space lattice. Its harmonic content can be specified by four things: (1) a list of harmonic space vectors, (2) the prime associated with each dimension, (3) the octave shift associated with each dimension, and (4) the frequency of the \textit{origin} of the lattice.
+
+For example, the middle collection of Figure~\ref{fig:collections-table} can be written in octave-generalized space as the \textbf{collection matrix}
+\[
+\begin{bmatrix}3\\5\end{bmatrix}\;
+\begin{bmatrix}0&1&1&2&3\\0&0&1&0&0\end{bmatrix},
+\]
+whose columns are the tones' harmonic space vectors and whose rows correspond to the primes listed at the left, the \textbf{prime basis}. Octave shifts of one octave per step along the 3-axis and two along the 5-axis turn the column $[1,1]$ into $15/8$ rather than $15/1$, and $[3,0]$ into $27/8$ rather than $27/1$.
+
+Of the ten pairs of tones in this collection, eight are related by containment (\S1.6). I call the number of such pairs the \textbf{containment size} of the collection and the proportion of all pairs so related (here $8/10$) its \textbf{containment index}.
+
+\hsubsec{2.2 Ordinal position}
+
+In order to compare the structures of such collections to one another, and to make a catalog of unique structures, collections must be cast to \textbf{ordinal position}---their simplest, canonical form.
+
+Two collections that differ only by a translation, or by a permutation of the prime axes, are treated here as the same \textit{shape}. This is a deliberate analytical convention, not a claim about how they sound: assigning or swapping the primes along the axes will, of course, vary their psychoacoustic character. Setting that variation aside makes it possible to group collections by their structure alone---a more foundational level of organization than the distinctions that arise from prime assignment, and one at which the shapes of multidimensional harmonic space can be explored and cataloged systematically. Ordinal position is the single canonical representative chosen for each such group, much as the \textit{prime form} of a pitch-class set stands for all of its transpositions and inversions.\autocite{forte1973structure}
+
+The top row of Figure~\ref{fig:ordinal-position} shows one shape under three arrangements of its axes. Written as collection matrices (the order of the columns does not matter), the middle and right-hand panels are
+\[
+\begin{bmatrix}0&0&1&0&1&1\\0&1&1&2&2&2\\0&0&1&0&0&1\end{bmatrix}
+\quad\text{and}\quad
+\begin{bmatrix}0&1&1&2&2&2\\0&0&1&0&1&1\\0&0&1&0&0&1\end{bmatrix}:
+\]
+the same rows in a different order. Ordinal position chooses one such arrangement as canonical. The ordinal position of a collection is defined as follows. First, translate the collection so that the lowest value in each dimension is zero; in the collection matrix, this subtracts each row's minimum from that row. Then orient it so that its bounding box is longest along the first axis, next-longest along the second, and so on; this orders the rows by their range, from largest to smallest.\footnote{When two sides of the bounding box are equal in length, more than one orientation satisfies this description. To choose between them, read each point's coordinates as the digits of a number, so that $[2,1,0]$ becomes 210, and list each candidate's points from smallest to largest. The candidate with the larger number at the first place where the two lists differ is the ordinal position. In the top row of Figure~\ref{fig:ordinal-position}, for example, the left and right-hand panels tie on the bounding box, and their lists match until the fifth number: 201 on the left, 210 on the right. Since 210 is larger, the right-hand panel is chosen.}
+
+\hsfigure{fig06-ordinal-position.pdf}{\linewidth}{fig:ordinal-position}{Two collections (one per row), each shown under three permutations of its prime axes. The encircled form at the right of each row is that collection's \textit{ordinal position}---its canonical form: the orientation in which the shape extends farthest along its first axis, its reach decreasing along each subsequent one.}
+
+\hsubsec{2.3 Connected collection, gaps, and ghost tones}
+
+The points of a collection need not be connected. A \textbf{connected collection} is a collection in which every tone can be reached from every other by an unbroken chain of single steps along the axes of the lattice, each step corresponding to one of the interval ratios associated with the dimensions of the space.\footnote{Why distinguish such collections, in which all tones are connected by some chain of adjacencies, as opposed to collections of disconnected tones? Because these collections are, presumably, \textit{intelligible} to the ear---or, at least, more likely to be intelligible than collections without direct adjacencies. The relationship between diagonally adjacent tones is at best ambiguous, and at worst unintelligible. Ben Johnston sums the idea up nicely: ``The notes near to each other on the lattice are more easily tunable by ear than those which lie farther apart. Remember, in studying the lattice, that notes diagonally adjacent are not harmonic neighbors but can be reached only by using straight verticals or horizontals and right-angle changes of direction. The way to make dissonant intervals intelligible to the ear is to connect them by a path of easily tuned consonances on the lattice.'' \autocite[88]{johnston2006maximum}.}
+
+A collection that is not connected has one or more \textbf{gaps}. To analyze such a collection with the tools developed below for connected collections, it helps to have a name for the lattice points that lie in its gaps. \textbf{Ghost tones}, then, are points that, if sounded, would make the collection connected.\footnote{Ghost tones are structural, not perceptual: they are lattice points implied by the shape of a collection, and nothing is claimed here about whether a listener perceives them. They should not be confused with the missing fundamental or with virtual pitch, a pitch actually heard though not sounded; on virtual pitch, see \cite{terhardt1974pitch}. The model's nearest counterpart to virtual pitch is the virtual root of section~2.10, and even that is a structural construction, not a claim about perception.} The \textbf{gap size} of a collection is the smallest number of ghost tones needed to connect it. A single ghost tone can bridge more than one gap, so the gap size is counted for the collection as a whole, not gap by gap. Some gaps can be bridged in more than one way (the ambiguity Johnston notes): $1/1$ and $15/8$, for example, can be connected through either $3/2$ or $5/4$. Figure~\ref{fig:ghost-tones} shows this case alongside a three-dimensional one, whose gap of two ghost tones can be bridged in three ways.
+The containment relations below (roots, extremities, breakpoints, the virtual root) do not require ghost tones.
+
+\hsfigure{fig-ghost-tones.pdf}{\linewidth}{fig:ghost-tones}{Two collections that are not connected (left of each row), and every minimal way of connecting each with ghost tones (hollow dots; dashed lattice steps). Top: $1/1$ and $15/8$ are one ghost tone apart, and that ghost tone can be either $5/4$ or $3/2$. Bottom: $1/1$, $7/4$, and $45/32$ are two ghost tones apart, and there are three such pairs. Primes 3, 5, and 7; ratios octave-reduced.}
+
+\hsubsec{2.4 Root}
+
+Each adjacent set of tones in harmonic space represents an interval with a containment relationship. For a connection between two points along a given axis, the point with the lower coordinate value for that axis contains the other point. In a connected collection of two or more tones, each point thus either (1) contains at least one other point, (2) is contained by at least one other point, or (3) both. Any point in a collection that is \textit{not} contained by any other points shall be considered a \textbf{root} of that collection. All collections have at least one root, though it is possible for a collection to have several roots. Figure~\ref{fig:roots} shows three different collections with roots labeled in red.
+A connected collection of \textit{s} tones in \textit{d} dimensions has at most $s - \lceil (s-1)/d \rceil$ roots. In two dimensions, this simplifies to $\lceil s/2 \rceil$.
+
+\hsfigure{fig07-roots.pdf}{\linewidth}{fig:roots}{Three collections with all roots colored red.}
+
+\hsubsec{2.5 Root Breakpoint}
+
+In collections with more than one root, the \textbf{root breakpoint} of a pair of roots is the simplest tone that both roots contain. A root breakpoint that is not one of the collection's tones is a \textbf{ghost breakpoint}: implied by the collection but not sounded. A collection with more than two roots has one breakpoint per pair, though several pairs may share the same breakpoint. Figure~\ref{fig:root-breakpoints} displays a few collections with roots and root breakpoints labeled. Remember that containment extends beyond direct orthogonal connections: tones may contain tones to which they are not directly adjacent, as in the fourth example in figure~\ref{fig:root-breakpoints}.\footnote{With three or more roots there is also a simplest tone that \textit{all} of them contain, which need not coincide with any pairwise breakpoint.}
+
+\hsfigure{fig08-root-breakpoints.pdf}{\linewidth}{fig:root-breakpoints}{Four collections with all roots labeled red and root breakpoints labeled purple. In the third collection the breakpoint is unsounded: a ghost breakpoint, shown as a hollow purple dot joined by dashed lines to its two roots.}
+
+\hsubsec{2.6 Extremity}
+
+An \textbf{extremity} is, in a sense, the opposite of a root: any tone in a collection that does not contain any other tones. Every collection has at least one extremity, and a connected collection has at most as many as the maximum number of roots given in section 2.4.
+
+\hsubsec{2.7 Extremity Breakpoint}
+
+In collections with more than one extremity, the \textbf{extremity breakpoint} of a pair of extremities is the nearest tone that contains both. An extremity breakpoint that is not one of the collection's tones is a \textbf{ghost breakpoint}. A collection with more than two extremities has one breakpoint per pair, though several pairs may share the same breakpoint.
+
+\hsfigure{fig09-extremity-breakpoints.pdf}{\linewidth}{fig:extremity-breakpoints}{Four collections with all extremities labeled green and extremity breakpoints labeled blue.}
+
+\hsubsec{2.8 Tree Diagram}
+
+It may also be useful to simplify the visualization of the root, extremity, and breakpoint statuses of the tones in a collection by notating them as tree diagrams, as in figure~\ref{fig:tree-diagrams}. Tree diagrams allow for the plotting of some aspects of the structure of collections that have more than three dimensions.
+A single tone may hold more than one of these roles at once---for example, a tone can be both an extremity and a breakpoint---so the colored labels in the tree diagram are not mutually exclusive.
+
+\hsfigure{fig10-tree-diagrams.pdf}{\linewidth}{fig:tree-diagrams}{Three collections represented as harmonic space lattices (above) and as tree diagrams (below). From the left, each collection contains colored labels for roots (red) with extremities (green), roots (red) with root breakpoints (purple), and extremities (green) with extremity breakpoints (blue).}
+
+\hsubsec{2.9 Branch}
+
+The term \textbf{branch} is used in this text to denote any connected collection with only one root. Branches are similar to harmonic series aggregates:\footnote{\autocite{tenney1993aggregates}.} the frequencies of all of the tones in a branch lie upon a harmonic series whose fundamental shares the pitch chroma of that branch's root. The root of any branch in ordinal position is located at the origin of the harmonic space.
+
+\hsubsec{2.10 Virtual Root}
+
+Any collection can also be classified in terms of the structure of its roots. The \textbf{virtual root} of a collection is the tone that contains all of its roots and is minimally distant from each. In a collection with only one root, that root is its virtual root. In ordinal position, the virtual root is always at the origin.
+The virtual root formalizes, in harmonic space, the idea behind Terhardt's \textit{virtual pitch}\autocite{terhardt1974pitch} and Rameau's fundamental bass:\autocite{rameau1971treatise} the highest fundamental whose harmonic series contains every tone of the collection, octave-shifted to allow for a compact representation. Note that the virtual root contains \textit{all} the roots and lies at or below them, whereas a root breakpoint (\S2.5) is contained by a \textit{pair} of roots and lies above them; the two should not be conflated.
+
+The \textbf{mean root distance} of a collection is the average Manhattan distance from its virtual root to each of its roots:
+
+\[
+MRD(X) \;=\; \frac{1}{n} \sum_{j=1}^{n} \sum_{i=1}^{m} X_{j,i}
+\]
+
+\noindent{\small where \textit{X} holds the harmonic space vectors of the \textit{n} roots, measured from the virtual root, and \textit{m} is the dimensionality of the harmonic space. For a branch, $MRD = 0$.}
+
+From a perceptual standpoint, it stands to reason that collections whose roots lie farther from their virtual root would have less of a tendency to imply the ``toneness'' associated with that virtual root. In other words, the higher a collection's MRD, the weaker this sense of toneness is likely to be.
+
+\hsubsec{2.11 Axis Permutation and Permutation Shell}
+
+An \textbf{axis permutation} amounts to reassigning the primes to the axes of a collection in harmonic space. In $n$ dimensions there are $n!$ such permutations. In Figure~\ref{fig:transpositions} the six permutations give six distinct arrangements of the same shape. For a more symmetrical collection there may be three, two, or just one. A collection consisting of the eight corners of a unit cube, for instance, remains unchanged under all six permutations.
+
+\hsfigure{fig11-transpositions.pdf}{\linewidth}{fig:transpositions}{All six axis permutations of a branch in a three-dimensional harmonic space.}
+
+A \textbf{permutation shell} is formed by holding one of a collection's roots at the origin and collecting all of the unique interval vectors across all of the collection's axis permutations. A collection therefore has one permutation shell for each of its roots; a branch, having only one root, has a single shell. Branches that share a common permutation shell can be grouped by this affinity; Figure~\ref{fig:transposition-shell} displays a series of branches that generate a common shell. Appendix~A.2 describes how much of its shell a collection occupies.
+
+\hsfigure{fig12-transposition-shell.pdf}{\linewidth}{fig:transposition-shell}{Four branches (in black with root in red) superimposed atop their shared permutation shell (in green).}
+
+\hsubsec{2.12 Paths, Multipaths, and the Multipath Shell}
+
+A \textbf{path} is an unbroken chain of orthogonal connections between two locations in harmonic space in which the directionality of the containment relationship between successive connections is consistent. That is to say, for a set of four locations in harmonic space, \textit{A}, \textit{B}, \textit{C}, and \textit{D}, orthogonally connected in sequence, for this grouping to be classified as a path, either \textit{A} contains \textit{B}, \textit{B} contains \textit{C}, and \textit{C} contains \textit{D}, or \textit{D} contains \textit{C}, \textit{C} contains \textit{B}, and \textit{B} contains \textit{A}. Paths therefore exist only between two tones one of which contains the other. There may be multiple possible paths between two tones, as seen in Figure~\ref{fig:paths}.
+
+\hsfigure{fig13-paths.pdf}{\linewidth}{fig:paths}{All possible paths from the origin to [1, 1, 2] (left), and their combined multipath (right).}
+
+The \textbf{multipath} of such an interval refers to the union of the points crossed by all of the paths between its two tones (see figure~\ref{fig:paths}). The multipath forms a hyperrectangle with the same dimensionality as the harmonic space vector associated with that interval.
+
+The \textbf{multipath shell} of a branch is the union of all of the multipaths between its root and its other tones. Similar to a permutation shell, there may be multiple branches that share a common multipath shell, and branches can be grouped by this commonality. Figure~\ref{fig:multipath-shell} displays a series of branches that share a common multipath shell.
+
+\hsfigure{fig14-multipath-shell.pdf}{\linewidth}{fig:multipath-shell}{Three branches (in black, with root in red) that share a common multipath shell (in green).}
+
+\hsec{3 Procession: Motion Between Collections}
+
+\hsubsec{3.1 Direction and Displacement}
+
+One way of describing the \textbf{procession} from one collection to another is to compare their virtual roots. Recall that a collection's virtual root (\S2.10) is a hypothetical tone that contains all of its roots and is minimally distant from each. Given a source collection and a target collection, the \textbf{displacement} is the harmonic space vector from the source's virtual root to the target's:
+
+\[
+D \;=\; V_{t} - V_{s}
+\]
+
+\noindent{\small where $V_{s}$ and $V_{t}$ are the harmonic space vectors of the virtual roots of the source and the target.}
+
+The signs of its components classify the motion (Figure~\ref{fig:procession-direction}):
+
+\begin{itemize}
+\item \textbf{static}---the displacement is zero; the two share a virtual root;
+\item \textbf{contained}---its nonzero components are all positive; the source's virtual root contains the target's;
+\item \textbf{containing}---its nonzero components are all negative; the target's virtual root contains the source's;
+\item \textbf{ambiguous}---it has both positive and negative components; neither virtual root contains the other.
+\end{itemize}
+
+\hsfigure{fig19-procession-direction.pdf}{\linewidth}{fig:procession-direction}{Four processions, each from a source collection (black) to a target collection (orange), with roots in red. The arrow runs from the source's virtual root to the target's, and the displacement is given below. In the fourth, the target has two roots, and its virtual root is unsounded (hollow).}
+
+These classifications extend the notion of containment (\S1.6) from a particular interval to whole collections. The classification is structural, not perceptual: it makes no claim about consonance or dissonance. Because every virtual root sits at the origin in ordinal position, this analysis is carried out in absolute coordinates.
+
+\hsubsec{3.2 Shared Tones}
+
+The \textbf{shared tones} of two collections are the tones that sound in both. A shared tone may change roles: a tone that was a root in the source may be an extremity in the target (Figure~\ref{fig:shared-tones}). The \textbf{shared-tone proportion} is the number of shared tones divided by the number of distinct tones in the two collections together. It runs from 0, when the two have no tone in common, to 1, when they are identical.
+
+\hsfigure{fig20-shared-tones.pdf}{\linewidth}{fig:shared-tones}{A source collection and a target collection shown separately, with roots in red and extremities in green, and together (source black, target orange). The shared tone, circled, is the root of the source and an extremity of the target. The shared-tone proportion is $1/7$.}
+
+\hsubsec{3.3 Connection}
+
+The \textbf{step distance} between two collections is the smallest number of lattice steps from a tone of one to a tone of the other. Two collections that share a tone have a step distance of zero, and two that contain adjacent tones have a step distance of one. Figure~\ref{fig:connection} shows pairs of collections with step distances of one, two, and three.
+
+\hsfigure{fig21-connection.pdf}{\linewidth}{fig:connection}{Three pairs of collections (source black, target orange) with step distances of one, two, and three. Dashed lines mark the steps that connect the two collections, through unsounded points (hollow).}
+
+\hsubsec{3.4 Center of Gravity}
+
+The \textbf{center of gravity} of a collection is the average position of its tones in harmonic space. The motion of this point provides one way of describing, or specifying in advance, the direction in which a collection proceeds through harmonic space, even if its configuration changes at each step. Figure~\ref{fig:centers-of-gravity} shows two processions of eight seven-toned collections. Within each procession no two collections have the same shape, and successive collections share two tones. In the upper example, the center of gravity moves by $[-12/7,-6/7,-4/7]$ at each step, tracing a straight line through harmonic space. In the lower example, the direction of motion varies from one step to the next.
+
+\hsfigure{fig22-centers-of-gravity.pdf}{\linewidth}{fig:centers-of-gravity}{Two processions, read from right to left. The eight collections in each procession are shown separately below it. Split dots indicate the two tones shared by successive collections. Arrows connect the centers of gravity (diamonds). An open diamond surrounds a tone that coincides with the center of gravity.}
+
+\clearpage
+\hsubsec{3.5 Reinterpretation of Shared Tones}
+
+A shared tone is \textbf{reinterpreted} if it gains or loses a root in proceeding from one collection to another. If it retains none of its former roots, it is \textbf{entirely reinterpreted}.
+
+In each of the seven processions in Figure~\ref{fig:reinterpretation}, a single tone is added to or omitted from the same six-tone collection. The collection has two roots, $1/1$ and $5/3$. Omitting $5/3$ affects only $5/4$ and $15/8$, each of which loses one of its two roots. If $1/1$ is omitted instead, four of the five shared tones are reinterpreted ($80\%$), two of them entirely ($40\%$). In the last example, the addition of $4/3$ leaves the virtual root unchanged. The motion is therefore \textit{static} (\S3.1), though all six shared tones are entirely reinterpreted.
+
+\hsfigure{fig23-reinterpretation.pdf}{\linewidth}{fig:reinterpretation}{Seven processions from the same source collection. Roots are red and reinterpreted tones are circled. Diamonds indicate added tones. Faint outlines and dashed lines show the positions and connections of omitted tones. Both rows give proportions of all shared tones.}
+
+\clearpage
+\appendix
+\hsec{Appendix A. Shape Descriptors and the Catalogue}
+
+\hsubsec{A.1 Decomposition of Collections}
+
+What smaller collections can be found within a given collection, and how often does each shape occur? To answer these questions, I consider all the connected subcollections of two or more tones, including the original collection if it is connected. I refer to the resulting list as the \textbf{decomposition} of the collection.
+
+The five-tone branch in Figure~\ref{fig:branch-decomposition} has twelve such subcollections. The four two-tone collections, for instance, all have the same shape, though they lie at different positions or along different axes. Casting each of the twelve subcollections to ordinal position (\S2.2) and removing duplicates leaves eight distinct shapes. These make up the \textbf{unique decomposition} of the branch.
+
+\hsfigure{fig15-branch-decomposition.pdf}{0.8\linewidth}{fig:branch-decomposition}{Above, a five-tone branch (upper left) and its connected subcollections, with the omitted tones in gray. Below, the eight distinct shapes in ordinal position.}
+
+\hsubsec{A.2 Shell Proportion}
+
+The \textbf{shell proportion} of a collection is the fraction of its permutation shell (\S2.11) that it occupies. For a collection $C$ with shell $U$ about a given root, $sp(C) = |C|/|U|$. The four branches in Figure~\ref{fig:transposition-shell} share a shell of fourteen points. Their shell proportions, from left to right, are $5/14$, $7/14$, $6/14$, and $7/14$.
+
+If a collection has several roots, one can calculate a shell proportion for each root. For a branch, substituting its multipath shell (\S2.12) for $U$ gives the \textbf{multipath shell proportion}.
+
+\hsubsec{A.3 A Catalogue of Five-Tone Branches}
+
+Beginning with a single point in three-dimensional harmonic space, one can enumerate all the connected five-tone collections by adding one adjacent point at a time in every possible way.\footnote{For a related approach to enumerating connected collections in harmonic space, see \cite{winter2026connected}. On Erv Wilson's combination product sets, see \cite{narushima2017wilson}.} Of these collections, those with a single root are branches (\S2.9). Casting the branches to ordinal position and removing duplicates leaves the forty-six shapes shown in Figure~\ref{fig:branches}. The accompanying software allows one to generate similar catalogues for other numbers of tones and dimensions.
+
+\hsfigure{fig17-branches.pdf}{\linewidth}{fig:branches}{The forty-six five-tone branches in three-dimensional harmonic space, in order of decreasing shell proportion, reading down each column from left to right.}
+
+\clearpage
+\printbibliography[title=Bibliography]
+
+\end{document}

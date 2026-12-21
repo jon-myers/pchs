@@ -1,0 +1,114 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pitch-collections-in-harmonic-space"
+version = "0.1.0"
+description = "A reference implementation of the harmonic-space model from the paper 'Pitch Collections in Harmonic Space'."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Jon Myers" }]
+keywords = [
+    "just intonation",
+    "microtonality",
+    "music theory",
+    "harmonic space",
+    "tuning",
+    "lattice",
+    "computational musicology",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Artistic Software",
+    "Topic :: Multimedia :: Sound/Audio :: Analysis",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = [
+    "numpy>=1.22",
+    "scipy>=1.8",
+    "numpy-indexed>=0.3.7",
+    "matplotlib>=3.5",
+]
+
+[project.optional-dependencies]
+# Extra renderers: plot_tree() needs networkx + graphviz; plot_ternary() needs python-ternary.
+plot = [
+    "networkx>=2.6",
+    "python-ternary>=1.0.8",
+    "pygraphviz>=1.9",
+]
+# Western-notation figures (paper/figures.py fig02, fig04) engrave staves with
+# abjad. abjad >=3.31 needs Python >=3.12, so it is marker-gated (the project
+# floor is 3.10); on older interpreters the notation extra is simply empty.
+# NOTE: also requires a *system* LilyPond install (>=2.20) on PATH, which abjad
+# shells out to; LilyPond is not pip-installable.
+notation = [
+    "abjad>=3.31; python_version >= '3.12'",
+]
+
+[project.urls]
+Homepage = "https://github.com/jon-myers/pchs"
+Repository = "https://github.com/jon-myers/pchs"
+
+# Development tooling, managed by uv (PEP 735). Installed automatically by `uv sync`.
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "mypy>=1.11",
+    "ruff>=0.6",
+]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/examples", "/tests", "/README.md", "/LICENSE", "/pyproject.toml"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/harmonic_space"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.10"
+files = ["src", "tests"]
+# Enforce that everything is annotated, but stay pragmatic about numpy's dynamism.
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+warn_redundant_casts = true
+no_implicit_optional = true
+# Third-party packages without type stubs.
+[[tool.mypy.overrides]]
+module = ["numpy_indexed", "ternary", "scipy.*", "networkx.*", "mpl_toolkits.*"]
+ignore_missing_imports = true
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = [
+    "E741",  # ambiguous variable names (l, I) — used intentionally in the math
+    "E501",  # line length handled by formatter; legacy lines are long
+]
+
+[tool.ruff.lint.per-file-ignores]
+# core.py and plot.py are imported research code, preserved largely as authored.
+# These rules flag intentional/benign legacy NumPy idioms (e.g. `x == None`
+# element-wise checks, `flag == True`, mutable default args, unused loop vars)
+# that are unsafe to auto-rewrite without risking a change in behavior.
+"src/harmonic_space/core.py" = ["E701", "E711", "E712", "B006", "B007", "B905", "F841"]
+"src/harmonic_space/plot.py" = ["E701", "E711", "E712", "B006", "B007", "B905", "F841"]
+# matplotlib.use("Agg") must precede pyplot import; zip over equal-length coords.
+"paper/**/*.py" = ["E402", "B905"]
