@@ -2107,22 +2107,18 @@ def fig23_reinterpretation(out_dir: Path = OUT_DIR) -> Path:
                     mew=1.5, zorder=2)
         for p, q in core.get_segments(chord.coords).transpose(0, 2, 1):
             ax.plot(*zip(point[_pt(p)], point[_pt(q)]), color="0.45", lw=EDGE_LW, zorder=1)
+        diameter = 9.0
         for p, root in zip(chord.coords, chord.roots):
             t = _pt(p)
-            if t in changed:
-                # A tone can be both reinterpreted and a root. Keep the
-                # size difference and the split visible in grayscale.
-                diameter = 13.5
-                ax.plot(*point[t], marker="o", ms=diameter, mec="none", mfc="#008ac3",
-                        fillstyle="left" if root else "full",
-                        markerfacecoloralt=ROLE_COLORS["root"], zorder=3)
-                if root:
-                    ax.plot(*point[t], marker="|", ms=diameter, mec=PANEL_FACE,
-                            mew=1.4, zorder=4)
-            else:
-                color = ROLE_COLORS["root"] if root else "black"
-                ax.plot(*point[t], marker="o" if t in before else "D", ms=9.0,
-                        mec="none", mfc=color, zorder=3)
+            split = root and t in changed
+            color = ROLE_COLORS["root"] if root else "black"
+            ax.plot(*point[t], marker="o" if t in before else "D", ms=diameter,
+                    mec="none", mfc="#008ac3" if t in changed else color,
+                    fillstyle="left" if split else "full",
+                    markerfacecoloralt=ROLE_COLORS["root"], zorder=3)
+            if split:
+                ax.plot(*point[t], marker="|", ms=diameter, mec=PANEL_FACE,
+                        mew=1.0, zorder=4)
         if show_labels:
             offsets = [(-6, -18), (0, 17), (0, 18), (0, -18), (0, 17), (23, 0)]
             for p, offset, ratio in zip(chord.coords, offsets, chord.ratios(oct_generalized=True)):
